@@ -4,6 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/auth.js";
 import transactionRoutes from "./routes/transactions.js";
+import assistantRoutes from "./routes/assistant.js";
 
 dotenv.config();
 const app = express();
@@ -13,6 +14,7 @@ app.use(express.json({ limit: "1mb" }));
 app.get("/api/health", (_req, res) => res.json({ status: "ok", app: "Pocket Ledger API" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
+app.use("/api/assistant", assistantRoutes);
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ message: "Unexpected server error." });
