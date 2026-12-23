@@ -2,6 +2,14 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 import "./styles.css";
+import "./dark-theme.css";
+import "./floating-actions.css";
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(error => console.error("Track Expense offline setup failed:", error));
+  }, { once: true });
+}
 
 class AppErrorBoundary extends React.Component {
   constructor(props) {
@@ -14,12 +22,12 @@ class AppErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, info) {
-    console.error("Pocket Ledger render failed:", error, info.componentStack);
+    console.error("Track Expense render failed:", error, info.componentStack);
   }
 
   render() {
     if (this.state.error) {
-      return <main className="app-error-screen"><div className="app-error-card"><h1>We couldn’t load this screen</h1><p>Refresh Pocket Ledger to try again.</p><button onClick={() => window.location.reload()}>Refresh app</button><small>{this.state.error.message}</small></div></main>;
+      return <main className="app-error-screen"><div className="app-error-card"><h1>We couldn’t load this screen</h1><p>Refresh Track Expense to try again.</p><button onClick={() => window.location.reload()}>Refresh app</button><small>{this.state.error.message}</small></div></main>;
     }
     return this.props.children;
   }

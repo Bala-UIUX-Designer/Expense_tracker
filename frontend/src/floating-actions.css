@@ -1,0 +1,44 @@
+.desktop-add-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 88px;
+  z-index: 44;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: #147b55;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px #123c2940;
+  transition: transform .18s ease, background-color .18s ease;
+}
+
+.desktop-add-fab:hover {
+  transform: translateY(-2px);
+  background: #0c6947;
+}
+
+:root[data-theme="dark"] .desktop-add-fab {
+  background: #18a875;
+  color: #071b13;
+}
+
+.assistant-panel {
+  bottom: 142px;
+}
+
+@media (max-width: 650px) {
+  .desktop-add-fab {
+    display: none;
+  }
+
+  .assistant-panel {
+    bottom: 56px;
+  }
+}

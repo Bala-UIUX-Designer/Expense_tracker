@@ -1,0 +1,133 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8eef4;
+  --muted: #aab7c3;
+  --line: #344451;
+}
+
+:root[data-theme="dark"] .content,
+:root[data-theme="dark"] .settings-card,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .stat-card:not(.balance-card) {
+  color: #e8eef4;
+}
+
+:root[data-theme="dark"] .page-heading h1,
+:root[data-theme="dark"] .auth-card h1,
+:root[data-theme="dark"] .settings-card h3,
+:root[data-theme="dark"] .panel-head h3,
+:root[data-theme="dark"] .settings-card b,
+:root[data-theme="dark"] .profile-detail b {
+  color: #f2f6fa;
+}
+
+:root[data-theme="dark"] .muted,
+:root[data-theme="dark"] .setting-hint,
+:root[data-theme="dark"] .settings-card p,
+:root[data-theme="dark"] .auth-foot,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .optional,
+:root[data-theme="dark"] .settings-card small {
+  color: #aab7c3;
+}
+
+:root[data-theme="dark"] .settings-card label,
+:root[data-theme="dark"] .auth-form label,
+:root[data-theme="dark"] .modal-form label,
+:root[data-theme="dark"] .settings-form label {
+  color: #dce5ec;
+}
+
+:root[data-theme="dark"] input:not([type="file"]),
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background-color: #111d28;
+  color: #edf3f8;
+  border-color: #40515f;
+  caret-color: #75d8b1;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #95a4b1;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] input:focus,
+:root[data-theme="dark"] select:focus,
+:root[data-theme="dark"] textarea:focus {
+  border-color: #53c99b;
+  outline: 2px solid #53c99b35;
+  outline-offset: 1px;
+}
+
+:root[data-theme="dark"] select option {
+  background: #111d28;
+  color: #edf3f8;
+}
+
+:root[data-theme="dark"] .modal {
+  background: #192634;
+  border-color: #344451;
+  color: #e8eef4;
+}
+
+:root[data-theme="dark"] .modal-head h2,
+:root[data-theme="dark"] .amount-input span {
+  color: #edf3f8;
+}
+
+:root[data-theme="dark"] .text-btn,
+:root[data-theme="dark"] .forgot-link,
+:root[data-theme="dark"] .file-link {
+  color: #75d8b1;
+}
+
+:root[data-theme="dark"] .password-eye {
+  color: #b4c1cc;
+}
+
+:root[data-theme="dark"] .password-eye:hover,
+:root[data-theme="dark"] .icon-btn:hover {
+  background: #263744;
+  color: #f2f6fa;
+}
+
+:root[data-theme="dark"] .password-error,
+:root[data-theme="dark"] .error {
+  background: #3a2426;
+  border-color: #704044;
+  color: #ffb4ad;
+}
+
+:root[data-theme="dark"] .account-row,
+:root[data-theme="dark"] .category-group,
+:root[data-theme="dark"] .email-settings-form {
+  border-color: #344451;
+}
+
+:root[data-theme="dark"] .custom-category button {
+  color: #b4c1cc;
+}
+
+:root[data-theme="dark"] .app-install-icon {
+  background: #203d32;
+  color: #83d5b3;
+}
+
+:root[data-theme="dark"] .auth-wrap {
+  background: #101923;
+  color: #e8eef4;
+}
+
+:root[data-theme="dark"] .auth-brand .brand-mark {
+  background: #192634;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] input:not([type="file"]),
+  :root[data-theme="dark"] select,
+  :root[data-theme="dark"] textarea {
+    border-color: #8293a1;
+  }
+}

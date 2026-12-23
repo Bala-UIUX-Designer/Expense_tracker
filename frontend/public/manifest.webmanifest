@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Track Expense",
+  "short_name": "Track Expense",
+  "description": "Track income, expenses and account balances.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f7f5",
+  "theme_color": "#147b55",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/track-expense-app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/track-expense-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

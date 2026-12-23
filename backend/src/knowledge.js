@@ -1,4 +1,4 @@
-export const pocketLedgerKnowledge = `Pocket Ledger app guide (answer only from this guide; if something is not covered, say so plainly):
+export const pocketLedgerKnowledge = `Track Expense app guide (answer only from this guide; if something is not covered, say so plainly):
 
 OVERVIEW
 - Overview shows this month's income total, expense total and number of records, account balances, cash-flow chart, expense categories and recent transactions.
