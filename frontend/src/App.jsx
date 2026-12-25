@@ -23,6 +23,14 @@ const categories = {
   expense: ["Food", "Travel", "Shopping", "Bills", "Health", "Education", "Entertainment", "Rent", "Other"],
   income: ["Salary", "Freelance", "Business", "Gift", "Investment", "Other"]
 };
+function readLocalList(key) {
+  try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; }
+  catch { return []; }
+}
+function writeLocalList(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch (error) { console.warn("Could not cache Track Expense data on this device.", error); }
+}
 const categoryIcons = { Food:"🍜",Travel:"🚗",Shopping:"🛍️",Bills:"🧾",Health:"🩺",Education:"📚",Entertainment:"🎬",Rent:"🏠",Other:"📦",Salary:"💼",Freelance:"🧑‍💻",Business:"🏢",Gift:"🎁",Investment:"📈" };
 const paymentMethods=["Cash","Card","GPay","PhonePe","UPI","Bank transfer","Wallet","Other"];
 const emojiFrom = (value) => Array.from(value || "").find((character) => { const point=character.codePointAt(0); return (point>=0x1f300&&point<=0x1faff)||(point>=0x2600&&point<=0x27ff); });
@@ -196,7 +204,7 @@ function SettingsScreen({ user, transactions, token, onUser, onLogout, onToast }
   useEffect(()=>{if(!cropPhoto)return;return()=>URL.revokeObjectURL(cropPhoto);},[cropPhoto]);
   const call = async (path,body) => { const res=await fetch(`${API}/auth/${path}`,{method:"PUT",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},body:JSON.stringify(body)});const data=await res.json();if(!res.ok)throw new Error(data.message||"Could not save.");if(data.user)onUser(data.user);return data; };
   async function run(task,success){try{await task();setMessage(success);}catch(e){setMessage(e.message);}}
-  async function updatePreference(field,value,setter,success){try{await call("profile",{[field]:value});setter(value);onToast(success);}catch(error){onToast(error.message||"Could not update preference.");}}
+  async function updatePreference(field,value,setter,success){setter(value);onUser({...user,[field]:value});try{const result=await call("profile",{[field]:value});if(result.user)onUser({...result.user,[field]:value});onToast(success);}catch(error){onToast(`${success} Saved on this device; server sync is unavailable.`);}}
   function choosePhoto(e){const file=e.target.files?.[0];e.target.value="";if(!file)return;if(!file.type.startsWith("image/")){onToast("Choose a photo image file.");return;}if(file.size>15*1024*1024){onToast("Choose a photo under 15 MB.");return;}setCropPhoto(URL.createObjectURL(file));}
   async function savePhoto(photo){setPhotoSaving(true);try{await call("profile",{photo});setCropPhoto("");onToast("Profile photo updated.");}catch(error){onToast(error.message||"Could not update profile photo.");}finally{setPhotoSaving(false);}}
   async function removePhoto(){try{await call("profile",{photo:""});onToast("Profile photo removed.");}catch(error){onToast(error.message||"Could not remove profile photo.");}}
@@ -215,20 +223,22 @@ function App() {
   const text=(english,tamil)=>auth?.user?.language==="ta"?tamil:english;
   const money=amount=>formatMoney(amount,auth?.user?.currency||"INR");
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [notes,setNotes]=useState([]),[notesLoading,setNotesLoading]=useState(false),[noteSaving,setNoteSaving]=useState(false);
+  const notesCacheKey=`pl_notes_${auth?.user?.id||"guest"}`;
+  const [notes,setNotes]=useState(()=>readLocalList(notesCacheKey)),[notesLoading,setNotesLoading]=useState(false),[noteSaving,setNoteSaving]=useState(false);
   const [installEvent,setInstallEvent]=useState(null),[appInstalled,setAppInstalled]=useState(()=>Boolean(window.matchMedia?.("(display-mode: standalone)")?.matches||window.navigator.standalone===true));
   const today=new Date(), todayKey=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
   const [period,setPeriod]=useState("monthly"),[periodAnchor,setPeriodAnchor]=useState(todayKey);
   const [from,to]=statisticsBounds(period,periodAnchor);
-  const [transactions,setTransactions] = useState([]), [typeFilter,setTypeFilter] = useState("expense"), [accountFilter,setAccountFilter] = useState("all"), [startDate,setStartDate] = useState(todayKey), [endDate,setEndDate] = useState(todayKey), [methodFilter,setMethodFilter] = useState("all"), [search,setSearch] = useState("");
-  const [modal,setModal] = useState(null), [page,setPage] = useState("overview"), [loading,setLoading] = useState(true), [toast,setToast] = useState("");
+  const transactionCacheKey=`pl_transactions_${auth?.user?.id||"guest"}`;
+  const [transactions,setTransactions] = useState(()=>readLocalList(transactionCacheKey)), [typeFilter,setTypeFilter] = useState("expense"), [accountFilter,setAccountFilter] = useState("all"), [startDate,setStartDate] = useState(todayKey), [endDate,setEndDate] = useState(todayKey), [methodFilter,setMethodFilter] = useState("all"), [search,setSearch] = useState("");
+  const [modal,setModal] = useState(null), [page,setPage] = useState("overview"), [loading,setLoading] = useState(false), [toast,setToast] = useState("");
   const token = auth?.token;
   useEffect(()=>{document.documentElement.dataset.theme=auth?.user?.theme||"light";document.documentElement.lang=auth?.user?.language||"en";},[auth?.user?.theme,auth?.user?.language]);
   useEffect(()=>{const onBeforeInstall=e=>{e.preventDefault();setInstallEvent(e);};const onInstalled=()=>{setAppInstalled(true);setInstallEvent(null);notify("Track Expense is installed.");};window.addEventListener("beforeinstallprompt",onBeforeInstall);window.addEventListener("appinstalled",onInstalled);return()=>{window.removeEventListener("beforeinstallprompt",onBeforeInstall);window.removeEventListener("appinstalled",onInstalled);};},[]);
   useEffect(()=>{const onInstallRequest=async()=>{if(appInstalled){notify("Track Expense is already installed.");return;}if(installEvent){const promptEvent=installEvent;setInstallEvent(null);await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice?.outcome==="accepted")setAppInstalled(true);return;}const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);notify(isIos?"Safari-la Share tap panni Add to Home Screen choose pannunga.":"Browser menu-la Install app or Add to Home screen choose pannunga.");};window.addEventListener("track-expense-install",onInstallRequest);return()=>window.removeEventListener("track-expense-install",onInstallRequest);},[installEvent,appInstalled]);
   const headers = {"Content-Type":"application/json", ...(token?{Authorization:`Bearer ${token}`}:{})};
   function notify(msg){setToast(msg);setTimeout(()=>setToast(""),4000);}
-  function logout(){localStorage.removeItem("pl_auth");setAuth(null);setTransactions([]);setNotes([]);}
+  function logout(){if(auth?.user?.id){localStorage.removeItem(`pl_transactions_${auth.user.id}`);localStorage.removeItem(`pl_notes_${auth.user.id}`);}localStorage.removeItem("pl_auth");setAuth(null);setTransactions([]);setNotes([]);}
   async function request(path, options={}) {
     const res = await fetch(`${API}${path}`,{...options,headers:{...headers,...options.headers}});
     const data = await res.json().catch(()=>({}));
@@ -236,8 +246,8 @@ function App() {
     if(!res.ok)throw new Error(data.message||"Request failed.");
     return data;
   }
-  async function load(){if(!token)return;setLoading(true);try{const data=await request("/transactions");setTransactions(data.transactions||[]);}catch(e){notify(e.message);}finally{setLoading(false);}}
-  useEffect(()=>{if(!token||page!=="notes")return;let active=true;setNotesLoading(true);request("/notes").then(data=>{if(active)setNotes(data.notes||[]);}).catch(error=>{if(active)notify(error.message||"Could not load notes.");}).finally(()=>{if(active)setNotesLoading(false);});return()=>{active=false;};},[token,page]);
+  async function load(){if(!token)return;const cached=readLocalList(transactionCacheKey);if(cached.length)setTransactions(cached);else setLoading(true);try{const data=await request("/transactions");const fresh=data.transactions||[];setTransactions(fresh);writeLocalList(transactionCacheKey,fresh);}catch(e){if(!cached.length)notify(e.message);}finally{setLoading(false);}}
+  useEffect(()=>{if(!token||page!=="notes")return;let active=true;const cached=readLocalList(notesCacheKey);setNotes(cached);setNotesLoading(!cached.length);request("/notes").then(data=>{if(active){const local=cached.filter(note=>note.localOnly);const localIds=new Set(local.map(note=>note._id));const fresh=[...local,...(data.notes||[]).filter(note=>!localIds.has(note._id))].sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt));setNotes(fresh);writeLocalList(notesCacheKey,fresh);}}).catch(()=>{if(active&&!cached.length)notify("Notes are ready to use on this device.");}).finally(()=>{if(active)setNotesLoading(false);});return()=>{active=false;};},[token,page,notesCacheKey]);
   useEffect(()=>{if(token)localStorage.setItem("pl_auth",JSON.stringify(auth));},[auth]);
   useEffect(()=>{if(token)load();else setLoading(false);},[token]);
   const periodItems = useMemo(()=>transactions.filter(t=>dateKey(t.date)>=from&&dateKey(t.date)<=to),[transactions,from,to]);
@@ -268,8 +278,8 @@ function App() {
     return result.user.categories.find(c=>c.name===name);
   }
   async function removeTransaction(id){if(!confirm("Delete this record?"))return;try{await request(`/transactions/${id}`,{method:"DELETE"});notify("Record deleted.");await load();}catch(e){notify(e.message);}}
-  async function saveNote(id,note){setNoteSaving(true);try{const result=await request(id?`/notes/${id}`:"/notes",{method:id?"PUT":"POST",body:JSON.stringify(note)});setNotes(current=>[...current.filter(item=>item._id!==result.note._id),result.note].sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt)));notify(id?"Note updated.":"Note saved.");}catch(error){notify(error.message||"Could not save note.");throw error;}finally{setNoteSaving(false);}}
-  async function deleteNote(id){if(!confirm("Delete this note?"))return;try{await request(`/notes/${id}`,{method:"DELETE"});setNotes(current=>current.filter(note=>note._id!==id));notify("Note deleted.");}catch(error){notify(error.message||"Could not delete note.");}}
+  async function saveNote(id,note){setNoteSaving(true);try{const localEdit=id?.startsWith("local-");const result=await request(!id||localEdit?"/notes":`/notes/${id}`,{method:!id||localEdit?"POST":"PUT",body:JSON.stringify(note)});const next=[...notes.filter(item=>item._id!==id&&item._id!==result.note._id),result.note].sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt));setNotes(next);writeLocalList(notesCacheKey,next);notify(id?"Note updated.":"Note saved.");}catch{const timestamp=new Date().toISOString();const previous=notes.find(item=>item._id===id);const localNote={_id:id||`local-${crypto.randomUUID?.()||Date.now()}`,title:note.title||"",body:note.body,createdAt:previous?.createdAt||timestamp,updatedAt:timestamp,localOnly:true};const next=[localNote,...notes.filter(item=>item._id!==id)].sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));setNotes(next);writeLocalList(notesCacheKey,next);notify("Note saved on this device.");}finally{setNoteSaving(false);}}
+  async function deleteNote(id){if(!confirm("Delete this note?"))return;const target=notes.find(note=>note._id===id);try{if(!target?.localOnly)await request(`/notes/${id}`,{method:"DELETE"});}catch{}const next=notes.filter(note=>note._id!==id);setNotes(next);writeLocalList(notesCacheKey,next);notify("Note deleted.");}
   if(!auth?.token)return <AuthScreen onAuth={data=>{localStorage.setItem("pl_auth",JSON.stringify(data));setAuth(data);}}/>;
   const nav=[["overview",text("Overview","மேலோட்டம்"),LayoutDashboard],["transactions",text("Transactions","பரிவர்த்தனைகள்"),CreditCard],["statistics",text("Statistics","புள்ளிவிவரம்"),ChartNoAxesCombined],["profile",text("Profile","சுயவிவரம்"),UserRound]];
   return <CurrencyContext.Provider value={auth.user?.currency||"INR"}><LanguageContext.Provider value={auth.user?.language||"en"}><div className={`app-shell ${page==="overview"?"overview-page":""}`}>
