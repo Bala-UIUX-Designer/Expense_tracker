@@ -1,0 +1,138 @@
+.stats-category-group + .stats-category-group {
+  border-top: 1px solid #edf2ef;
+}
+
+.stats-category-row {
+  grid-template-columns: 38px minmax(0, 1fr) auto 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background-color .16s ease;
+}
+
+.stats-category-row:hover,
+.stats-category-row:focus-visible {
+  outline: none;
+  background: #f5f9f6;
+}
+
+.stats-category-chevron {
+  color: #839187;
+  transition: transform .16s ease;
+}
+
+.stats-category-group.expanded .stats-category-chevron {
+  transform: rotate(180deg);
+}
+
+.stats-category-transactions {
+  margin: 0 0 10px 50px;
+  padding: 4px 10px;
+  border-left: 2px solid #dcebe2;
+}
+
+.stats-detail-transaction {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-bottom: 1px solid #edf2ef;
+}
+
+.stats-detail-transaction:last-child {
+  border-bottom: 0;
+}
+
+.stats-detail-date {
+  color: #829187;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.stats-detail-copy {
+  min-width: 0;
+}
+
+.stats-detail-copy b,
+.stats-detail-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-detail-copy b {
+  color: #304238;
+  font-size: 10px;
+}
+
+.stats-detail-copy small {
+  margin-top: 3px;
+  color: #829187;
+  font-size: 8px;
+}
+
+.stats-detail-transaction>strong {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.stats-detail-transaction>strong.expense {
+  color: #d87545;
+}
+
+.stats-detail-transaction>strong.income {
+  color: #168e68;
+}
+
+.stats-detail-empty {
+  margin: 8px 0;
+  color: #829187;
+  font-size: 10px;
+}
+
+:root[data-theme="dark"] .stats-category-group + .stats-category-group,
+:root[data-theme="dark"] .stats-detail-transaction {
+  border-color: #33483c;
+}
+
+:root[data-theme="dark"] .stats-category-row:hover,
+:root[data-theme="dark"] .stats-category-row:focus-visible {
+  background: #26372e;
+}
+
+:root[data-theme="dark"] .stats-category-chevron {
+  color: #a4b7aa;
+}
+
+:root[data-theme="dark"] .stats-category-transactions {
+  border-color: #426a55;
+}
+
+:root[data-theme="dark"] .stats-detail-date,
+:root[data-theme="dark"] .stats-detail-copy small,
+:root[data-theme="dark"] .stats-detail-empty {
+  color: #a4b7aa;
+}
+
+:root[data-theme="dark"] .stats-detail-copy b {
+  color: #e5eee8;
+}
+
+@media (max-width: 650px) {
+  .stats-category-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto 14px;
+    gap: 7px;
+  }
+
+  .stats-category-transactions {
+    margin-left: 39px;
+    padding-right: 2px;
+  }
+
+  .stats-detail-transaction {
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+}

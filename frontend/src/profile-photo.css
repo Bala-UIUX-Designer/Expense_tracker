@@ -1,0 +1,138 @@
+.crop-backdrop {
+  z-index: 80;
+}
+
+.photo-crop-modal {
+  width: min(100%, 430px);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.photo-crop-modal .modal-head {
+  margin-bottom: 8px;
+}
+
+.photo-crop-hint {
+  margin: 0;
+  color: #748293;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.photo-crop-frame {
+  position: relative;
+  width: min(280px, calc(100vw - 84px));
+  aspect-ratio: 1 / 1;
+  margin: 18px auto;
+  overflow: hidden;
+  border: 1px solid #dce6e1;
+  border-radius: 16px;
+  background: #111d28;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.photo-crop-frame:active {
+  cursor: grabbing;
+}
+
+.photo-crop-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.photo-zoom-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #526071;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.photo-zoom-control input {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: #168e68;
+}
+
+.photo-crop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.photo-crop-actions .primary {
+  min-width: 82px;
+}
+
+.remove-photo-btn {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c6534b;
+  font-size: 10px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.remove-photo-btn:hover {
+  color: #a93832;
+  text-decoration: underline;
+}
+
+.secondary-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #dce5e0;
+  border-radius: 9px;
+  background: #fff;
+  color: #526071;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.secondary-btn:disabled,
+.photo-crop-actions .primary:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+:root[data-theme="dark"] .photo-crop-hint,
+:root[data-theme="dark"] .photo-zoom-control {
+  color: #aab7c3;
+}
+
+:root[data-theme="dark"] .photo-crop-frame {
+  border-color: #40515f;
+}
+
+:root[data-theme="dark"] .secondary-btn {
+  border-color: #40515f;
+  background: #111d28;
+  color: #e4e9ef;
+}
+
+:root[data-theme="dark"] .remove-photo-btn {
+  color: #ffaaa3;
+}
+
+@media (max-width: 420px) {
+  .photo-crop-modal {
+    padding: 16px;
+  }
+}

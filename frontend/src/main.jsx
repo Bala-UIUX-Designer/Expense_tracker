@@ -4,6 +4,10 @@ import App from "./App.jsx";
 import "./styles.css";
 import "./dark-theme.css";
 import "./floating-actions.css";
+import "./profile-photo.css";
+import "./statistics-details.css";
+import "./overview-period.css";
+import "./preferences.css";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {

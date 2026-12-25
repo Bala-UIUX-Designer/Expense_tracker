@@ -1,0 +1,318 @@
+.overview-period-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 11px 0 0;
+}
+
+.overview-period-card {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid #dfe9e3;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #fff, #f8fbf9);
+}
+
+.overview-period-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.overview-period-card-head>div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.overview-period-card-head span {
+  color: #8b9a90;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.overview-period-card-head b {
+  color: #26392e;
+  font-size: 12px;
+}
+
+.overview-period-card-head small {
+  color: #8b9a90;
+  font-size: 9px;
+}
+
+.overview-period-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #e0eae4;
+  border-radius: 12px;
+  background: #edf4ef;
+}
+
+.overview-period-tabs button {
+  min-width: 72px;
+}
+
+.overview-period-tabs button {
+  min-width: 62px;
+  height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #738278;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.overview-period-tabs button.active {
+  background: #fff;
+  color: #147b55;
+  box-shadow: 0 2px 6px #173b2a14;
+}
+
+.overview-period-picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid #e0eae4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.overview-current-btn {
+  height: 38px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid #dce8e0;
+  border-radius: 10px;
+  background: #f5faf7;
+  color: #147b55;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.overview-current-btn:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: #9aa89f;
+  cursor: default;
+}
+
+.overview-next-period {
+  width: 36px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e0eae4;
+  margin-left: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #53675b;
+}
+
+.overview-next-period:hover {
+  background: #eff5f1;
+}
+
+.overview-period-picker>button {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #53675b;
+}
+
+.overview-period-picker>button:hover {
+  background: #eff5f1;
+}
+
+.overview-period-picker label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  width: clamp(128px, 19vw, 210px);
+  min-width: 0;
+  height: 32px;
+  color: #34483b;
+  cursor: pointer;
+}
+
+.overview-period-picker label svg {
+  position: absolute;
+  left: 4px;
+  flex: none;
+  color: #168e68;
+}
+
+.overview-period-picker label span {
+  width: 100%;
+  padding: 0 20px;
+  overflow: hidden;
+  color: #34483b;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-period-picker label input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .overview-period-tabs {
+  border-color: #344451;
+  background: #17232d;
+}
+
+:root[data-theme="dark"] .overview-period-card {
+  border-color: #2f4138;
+  background: linear-gradient(135deg, #192820, #17232d);
+}
+
+:root[data-theme="dark"] .overview-period-card-head b {
+  color: #e5eee8;
+}
+
+:root[data-theme="dark"] .overview-period-card-head span,
+:root[data-theme="dark"] .overview-period-card-head small {
+  color: #a4b7aa;
+}
+
+:root[data-theme="dark"] .overview-period-tabs button {
+  color: #aab7c3;
+}
+
+:root[data-theme="dark"] .overview-period-tabs button.active {
+  background: #263847;
+  color: #75d8b1;
+}
+
+:root[data-theme="dark"] .overview-period-picker {
+  border-color: #344451;
+  background: #192634;
+}
+
+:root[data-theme="dark"] .overview-period-picker>button {
+  color: #c4d0d9;
+}
+
+:root[data-theme="dark"] .overview-period-picker>button:hover {
+  background: #263744;
+}
+
+:root[data-theme="dark"] .overview-period-picker label span {
+  color: #e4e9ef;
+}
+
+:root[data-theme="dark"] .overview-current-btn {
+  border-color: #365f4d;
+  background: #203d32;
+  color: #83d5b3;
+}
+
+:root[data-theme="dark"] .overview-current-btn:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: #879b8d;
+}
+
+:root[data-theme="dark"] .overview-next-period {
+  border-color: #344451;
+  background: #192634;
+  color: #c4d0d9;
+}
+
+:root[data-theme="dark"] .overview-next-period:hover {
+  background: #263744;
+}
+
+@media (max-width: 650px) {
+  .overview-period-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .overview-period-card {
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  .overview-period-card-head small {
+    display: none;
+  }
+
+  .overview-period-tabs {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .overview-period-tabs button {
+    min-width: 0;
+    height: 32px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .overview-period-picker {
+    gap: 0;
+  }
+
+  .overview-current-btn {
+    height: 36px;
+    margin-left: 0;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+
+  .overview-period-picker>button {
+    width: 27px;
+    height: 30px;
+  }
+
+  .overview-period-picker label {
+    width: clamp(100px, 34vw, 145px);
+    height: 30px;
+    gap: 5px;
+  }
+
+  .overview-next-period {
+    width: 32px;
+    height: 36px;
+  }
+
+  .overview-period-picker label svg {
+    left: 1px;
+  }
+
+  .overview-period-picker label span {
+    padding: 0 19px;
+    font-size: 9px;
+  }
+}
