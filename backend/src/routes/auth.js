@@ -8,7 +8,7 @@ import { createPublicKey, verify as verifySignature } from "node:crypto";
 
 const router = Router();
 const makeToken = (userId) => jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
-const safeUser = (u) => ({ id: u._id, name: u.name, email: u.email, photo: u.photo || "", categories: u.customCategories?.length ? u.customCategories.map(({ name, type, icon }) => ({ name, type, icon: icon || "🏷️" })) : (u.categories || []).map((name) => ({ name, type: "expense", icon: "🏷️" })), accounts: u.accounts?.length ? u.accounts : ["Main account"], theme: u.theme || "light" });
+const safeUser = (u) => ({ id: u._id, name: u.name, email: u.email, photo: u.photo || "", categories: u.customCategories?.length ? u.customCategories.map(({ name, type, parent, icon }) => ({ name, type, parent: parent || "", icon: icon || "🏷️" })) : (u.categories || []).map((name) => ({ name, type: "expense", parent: "", icon: "🏷️" })), accounts: u.accounts?.length ? u.accounts : ["Main account"], theme: u.theme || "light", currency: u.currency || "INR", language: u.language || "en" });
 
 async function verifyGoogleCredential(idToken) {
   if (!process.env.GOOGLE_CLIENT_ID || typeof idToken !== "string") throw new Error("Google sign-in is not configured.");
@@ -76,14 +76,14 @@ router.post("/login", async (req, res) => {
 });
 
 router.get("/me", auth, async (req, res) => {
-  const user = await User.findById(req.userId).select("_id name email photo categories accounts theme");
+  const user = await User.findById(req.userId).select("_id name email photo categories accounts theme currency language");
   if (!user) return res.status(404).json({ message: "Account not found." });
   res.json({ user: safeUser(user) });
 });
 
 router.put("/profile", auth, async (req, res) => {
   try {
-    const { name, email, photo, theme } = req.body || {};
+    const { name, email, photo, theme, currency, language } = req.body || {};
     const updates = {};
     if (name !== undefined) {
       if (typeof name !== "string" || !name.trim() || name.trim().length > 60) return res.status(400).json({ message: "Name must be 1 to 60 characters." });
@@ -102,6 +102,14 @@ router.put("/profile", auth, async (req, res) => {
     if (theme !== undefined) {
       if (!["light", "dark"].includes(theme)) return res.status(400).json({ message: "Invalid theme." });
       updates.theme = theme;
+    }
+    if (currency !== undefined) {
+      if (!["INR", "USD", "EUR", "GBP", "AED", "SGD"].includes(currency)) return res.status(400).json({ message: "Invalid currency." });
+      updates.currency = currency;
+    }
+    if (language !== undefined) {
+      if (!["en", "ta"].includes(language)) return res.status(400).json({ message: "Invalid language." });
+      updates.language = language;
     }
     const user = await User.findByIdAndUpdate(req.userId, updates, { new: true, runValidators: true });
     if (!user) return res.status(404).json({ message: "Account not found." });
@@ -125,7 +133,7 @@ router.put("/password", auth, async (req, res) => {
 router.put("/categories", auth, async (req, res) => {
   try {
     const names = new Set();
-    const customCategories = (Array.isArray(req.body?.categories) ? req.body.categories : []).map((item) => ({ name: String(typeof item === "string" ? item : item?.name || "").trim(), type: item?.type === "income" ? "income" : "expense", icon: typeof item?.icon === "string" && [...item.icon].length <= 4 ? item.icon : "🏷️" })).filter(({ name }) => name && name.length <= 40 && !names.has(name.toLowerCase()) && names.add(name.toLowerCase())).slice(0, 80);
+    const customCategories = (Array.isArray(req.body?.categories) ? req.body.categories : []).map((item) => ({ name: String(typeof item === "string" ? item : item?.name || "").trim(), type: item?.type === "income" ? "income" : "expense", parent: String(typeof item === "object" ? item?.parent || "" : "").trim().slice(0, 40), icon: typeof item?.icon === "string" && [...item.icon].length <= 4 ? item.icon : "🏷️" })).filter(({ name }) => name && name.length <= 40 && !names.has(name.toLowerCase()) && names.add(name.toLowerCase())).slice(0, 80);
     const user = await User.findByIdAndUpdate(req.userId, { categories: customCategories.map((item) => item.name), customCategories }, { new: true });
     res.json({ user: safeUser(user) });
   } catch { res.status(500).json({ message: "Could not save categories." }); }

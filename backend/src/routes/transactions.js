@@ -27,12 +27,12 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const { type, amount, category, categoryIcon, note, date, account, method } = req.body;
+    const { type, amount, category, subCategory, categoryIcon, note, date, account, method } = req.body;
     const numericAmount = Number(amount);
     if (!["income", "expense"].includes(type) || !Number.isFinite(numericAmount) || numericAmount <= 0 || !category?.trim() || !date) {
       return res.status(400).json({ message: "Enter a valid type, amount, category and date." });
     }
-    const item = await Transaction.create({ user: req.userId, type, amount: numericAmount, category: category.trim(), categoryIcon: categoryIcon || "🏷️", account: (account || "Main account").trim(), method: String(method || "Cash").trim().slice(0,40), note: (note || "").trim(), date: new Date(date) });
+    const item = await Transaction.create({ user: req.userId, type, amount: numericAmount, category: category.trim(), subCategory: String(subCategory || "").trim().slice(0,40), categoryIcon: categoryIcon || "🏷️", account: (account || "Main account").trim(), method: String(method || "Cash").trim().slice(0,40), note: (note || "").trim(), date: new Date(date) });
     res.status(201).json({ transaction: item });
   } catch { res.status(500).json({ message: "Could not save transaction." }); }
 });
@@ -40,14 +40,14 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Invalid transaction." });
-    const { type, amount, category, categoryIcon, note, date, account, method } = req.body;
+    const { type, amount, category, subCategory, categoryIcon, note, date, account, method } = req.body;
     const numericAmount = Number(amount);
     if (!["income", "expense"].includes(type) || !Number.isFinite(numericAmount) || numericAmount <= 0 || !category?.trim() || !date) {
       return res.status(400).json({ message: "Enter a valid type, amount, category and date." });
     }
     const item = await Transaction.findOneAndUpdate(
       { _id: req.params.id, user: req.userId },
-      { type, amount: numericAmount, category: category.trim(), categoryIcon: categoryIcon || "🏷️", account: (account || "Main account").trim(), method: String(method || "Cash").trim().slice(0,40), note: (note || "").trim(), date: new Date(date) },
+      { type, amount: numericAmount, category: category.trim(), subCategory: String(subCategory || "").trim().slice(0,40), categoryIcon: categoryIcon || "🏷️", account: (account || "Main account").trim(), method: String(method || "Cash").trim().slice(0,40), note: (note || "").trim(), date: new Date(date) },
       { new: true, runValidators: true }
     );
     if (!item) return res.status(404).json({ message: "Transaction not found." });
